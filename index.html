@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- =========================================================
+       ZONA DE EDICIÓN 1: TÍTULO Y DESCRIPCIÓN DEL NEGOCIO
+       ========================================================= -->
+  <title>Barbería El Patrón | Cortes Clásicos y Barba</title>
+  <meta name="description" content="Cortes de cabello, arreglo de barba y ritual de toalla caliente. Agenda tu cita por WhatsApp." />
+  
+  <style>
+    /* =========================================================
+       ZONA DE EDICIÓN 2: COLORES DE MARCA (Cambia estos 3 tonos)
+       ========================================================= */
+    :root {
+      --bg-dark: #111111;       /* Fondo principal */
+      --bg-card: #1c1c1c;       /* Fondo de tarjetas */
+      --accent: #d4af37;        /* Color principal (Dorado barbería) */
+      --accent-hover: #b8962e;  /* Color al presionar botón */
+      --text-main: #f5f5f5;     /* Texto principal */
+      --text-muted: #a3a3a3;    /* Texto secundario */
+      --whatsapp: #25d366;      /* Verde oficial WhatsApp */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navegación superior */
+    header {
+      background: rgba(17, 17, 17, 0.95);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      background: var(--accent);
+      color: #000;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Portada (Hero) */
+    .hero {
+      padding: 3.5rem 1.25rem;
+      text-align: center;
+      background: linear-gradient(180deg, #1a1a1a 0%, var(--bg-dark) 100%);
+      border-bottom: 1px solid #262626;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 1.8rem auto;
+      font-size: 1rem;
+    }
+
+    .cta-primary {
+      display: inline-block;
+      background: var(--whatsapp);
+      color: #000;
+      font-weight: 800;
+      padding: 0.95rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+    }
+
+    /* Contenedores de sección */
+    section {
+      padding: 2.5rem 1.25rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Lista de Servicios y Precios */
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid #2b2b2b;
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .service-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .service-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Paquete Presencia Plus: Galería / Estilos */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      background: var(--bg-card);
+      border: 1px solid #2b2b2b;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .gallery-item span {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--text-main);
+    }
+
+    .gallery-item small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Horarios y Ubicación */
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid #2b2b2b;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #2a2a2a;
+      font-size: 0.95rem;
+    }
+
+    .schedule-row:last-child { border-bottom: none; }
+
+    .map-btn {
+      display: block;
+      text-align: center;
+      background: #2b2b2b;
+      color: var(--text-main);
+      padding: 0.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1rem;
+      border: 1px solid #3d3d3d;
+    }
+
+    /* Pie de página y Aviso de Privacidad */
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem 5rem 1.25rem;
+      border-top: 1px solid #262626;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--whatsapp);
+      color: #000;
+      font-weight: 800;
+      padding: 0.85rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      z-index: 200;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       ZONA DE EDICIÓN 3: NOMBRE Y ENLACE DE WHATSAPP
+       Reemplaza 5210000000000 por el número real con código de país (521 + 10 dígitos en México)
+       ========================================================= -->
+  <header>
+    <div class="logo">EL PATRÓN BARBER</div>
+    <a class="nav-btn" href="https://wa.me/5210000000000?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar</a>
+  </header>
+
+  <div class="hero">
+    <span class="badge">Atención con cita y sin filas</span>
+    <h1>Tu mejor corte, sin esperar horas en la silla</h1>
+    <p>Especialistas en desvanecidos, corte clásico y arreglo de barba con toalla caliente. Reserva tu lugar directo por WhatsApp.</p>
+    <a class="cta-primary" href="https://wa.me/5210000000000?text=Hola,%20vengo%20de%20su%20p%C3%A1gina%20web%20y%20quiero%20agendar%20un%20corte" target="_blank" rel="noopener">
+      Reservar por WhatsApp
+    </a>
+  </div>
+
+  <!-- =========================================================
+       ZONA DE EDICIÓN 4: SERVICIOS Y PRECIOS
+       ========================================================= -->
+  <section id="servicios">
+    <h2>Servicios y Precios</h2>
+    <p class="section-sub">Precios transparentes. Incluye lavado rápido y styling al finalizar.</p>
+
+    <div class="service-card">
+      <div class="service-info">
+        <h3>Corte Clásico / Fade</h3>
+        <p>Desvanecido a navaja o máquina, perfilado de contorno y peinado.</p>
+      </div>
+      <div class="price">$180 MXN</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-info">
+        <h3>Arreglo de Barba</h3>
+        <p>Perfilado con navaja, toalla caliente, aceite hidratante y bálsamo.</p>
+      </div>
+      <div class="price">$140 MXN</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-info">
+        <h3>Paquete Completo (Corte + Barba)</h3>
+        <p>Nuestro servicio estrella: corte de precisión más ritual completo de barba.</p>
+      </div>
+      <div class="price">$280 MXN</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-info">
+        <h3>Corte Infantil (Menores de 12 años)</h3>
+        <p>Corte a tijera o máquina con paciencia y detalle.</p>
+      </div>
+      <div class="price">$150 MXN</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ZONA DE EDICIÓN 5: CATÁLOGO DE ESTILOS (Para Paquete Presencia Plus)
+       Si vendes el paquete Básico, puedes borrar este bloque <section>...</section>
+       ========================================================= -->
+  <section id="estilos">
+    <h2>Estilos Más Pedidos</h2>
+    <p class="section-sub">Pide cualquiera de estos trabajos al enviar tu mensaje.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <span>Mid / High Fade</span>
+        <small>Degradado limpio desde cero con acabado natural.</small>
+      </div>
+      <div class="gallery-item">
+        <span>Taper Fade</span>
+        <small>Desvanecido discreto en patillas y nuca.</small>
+      </div>
+      <div class="gallery-item">
+        <span>Crop Texturizado</span>
+        <small>Volumen superior con fleco corto y moderno.</small>
+      </div>
+      <div class="gallery-item">
+        <span>Barba Ejecutiva</span>
+        <small>Líneas definidas y rebaje simétrico.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ZONA DE EDICIÓN 6: HORARIOS Y UBICACIÓN
+       ========================================================= -->
+  <section id="ubicacion">
+    <h2>Horarios y Ubicación</h2>
+    <p class="section-sub">Visítanos o confirma disponibilidad antes de salir.</p>
+
+    <div class="info-box">
+      <div class="schedule-row">
+        <span>Lunes a Viernes</span>
+        <strong>10:00 AM – 8:00 PM</strong>
+      </div>
+      <div class="schedule-row">
+        <span>Sábados</span>
+        <strong>9:00 AM – 7:00 PM</strong>
+      </div>
+      <div class="schedule-row">
+        <span>Domingos</span>
+        <strong>Cerrado</strong>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Dirección:</strong>
+      <p style="color: var(--text-muted); margin-top: 0.3rem;">
+        Av. Principal #123, Col. Centro (Junto a la farmacia).
+      </p>
+      <!-- Reemplaza el href con el enlace real de "Compartir" de Google Maps del negocio -->
+      <a class="map-btn" href="https://maps.google.com" target="_blank" rel="noopener">
+        Abrir ubicación en Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ZONA DE EDICIÓN 7: AVISO DE PRIVACIDAD Y CRÉDITOS
+       ========================================================= -->
+  <footer>
+    <p><strong>Barbería El Patrón</strong> — Todos los derechos reservados.</p>
+    <p style="margin-top: 0.4rem;">
+      Aviso de privacidad: Este sitio no almacena datos bancarios ni información sensible. Los datos enviados por WhatsApp se usan únicamente para coordinar citas.
+    </p>
+    <p style="margin-top: 0.8rem;">
+      Sitio creado por <a href="#servicios">Nexo Digital AI</a>
+    </p>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/5210000000000?text=Hola,%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+    WhatsApp
+  </a>
+
+</body>
+</html>
